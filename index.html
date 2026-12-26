@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verified Fin — SEC EDGAR &amp; Yahoo Finance to Excel in One Click</title>
+  <meta name="description" content="Free local-only Chrome extension that exports Yahoo Finance historical prices and SEC EDGAR 10-K/10-Q fundamentals into a formatted 2-sheet Excel workbook." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Verified Fin",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Chrome",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Drift Matters Lab" },
+    "description": "Free local-only Chrome extension that exports Yahoo Finance historical prices and US-GAAP SEC EDGAR fundamentals into a formatted 2-sheet Excel workbook."
+  }
+  </script>
+  <style>
+:root{--bg:#f7f4ec;--surface:#fffdf7;--surface-2:#f0ece1;--text:#1c241d;--muted:#565c54;--gold:#24382d;--gold-bright:#24382d;--border:rgba(28,36,29,.14)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+main.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.hero{padding:64px 0 44px;text-align:center}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid var(--border);background:rgba(36,56,45,.06);border-radius:999px;padding:6px 14px;margin-bottom:18px}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(32px,5vw,52px);line-height:1.12;margin:0 auto 16px;max-width:820px;color:#1c241d}
+.lead{font-size:18px;color:var(--muted);max-width:680px;margin:0 auto 28px}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-ghost{display:inline-block;padding:13px 24px;border-radius:6px;font-weight:500;font-size:15px;border:1px solid var(--border);color:var(--text);background:none}
+.btn-ghost:hover{border-color:var(--gold);text-decoration:none}
+.hero-img{margin-top:38px;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 18px 44px rgba(28,36,29,.12)}
+.hero-img img{display:block;width:100%;height:auto}
+section{padding:52px 0}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:30px;margin:0 0 10px;color:#1c241d}
+.sub{color:var(--muted);margin:0 0 28px;font-size:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
+.card h3{margin:0 0 8px;font-size:17px;color:var(--gold);font-family:'Inter',sans-serif;font-weight:600}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.shot{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot .cap{padding:14px 16px}
+.shot .cap strong{display:block;color:#1c241d;font-size:15px;margin-bottom:4px}
+.shot .cap span{color:var(--muted);font-size:13px}
+.disclosure{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:24px}
+.disclosure ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+.faq{display:grid;gap:14px}
+.faq .card strong{display:block;color:#1c241d;margin-bottom:6px;font-size:15px}
+code{font-family:'JetBrains Mono',monospace;font-size:.92em;background:rgba(36,56,45,.07);padding:1px 5px;border-radius:4px}
+@media (max-width:600px){.gallery{grid-template-columns:1fr}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="umbrella.css">
+  </head>
+<body>
+  <header>
+  <div class="wrap nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span><span>Menu</span>
+    </button>
+    <nav class="nav-links" id="nav-menu" aria-label="Primary">
+      <a href="https://investor-website-1040417613689.us-central1.run.app/#tools">All tools</a>
+      <a href="#features">How it works</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary nav-cta" href="https://investor-website-1040417613689.us-central1.run.app/#tools">Explore free tools</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">Free Chrome Extension &bull; Local-Only &bull; Zero Login</div>
+      <h1>SEC EDGAR &amp; Yahoo Finance to formatted Excel in one click.</h1>
+      <p class="lead">Open any US stock page on Yahoo Finance or Google Finance, pick Prices, Fundamentals, or Both, and download a clean 2-sheet <code>.xlsx</code> workbook with ratios and exact formulas built in.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#screenshots">See the Excel Output</a>
+        <a class="btn btn-ghost" href="privacy.html">Read Privacy Policy</a>
+      </div>
+      <div class="hero-img">
+        <img src="assets/screenshot-1-popup-1280x800.png" alt="Verified Fin extension popup open on Yahoo Finance" />
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>How it works in 3 steps</h2>
+      <p class="sub">No manual copy-pasting, no broken CSV formatting, and no account sign-up.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Open a Stock Page</h3>
+          <p>Visit Yahoo Finance or Google Finance. Verified Fin detects the ticker and matches it to the SEC directory automatically.</p>
+        </div>
+        <div class="card">
+          <h3>2. Choose What to Export</h3>
+          <p>Pick <strong>Prices + Fundamentals</strong>, historical prices only, or SEC EDGAR fundamentals only right from the popup.</p>
+        </div>
+        <div class="card">
+          <h3>3. Download Formatted Excel</h3>
+          <p>Get a ready-to-use <code>.xlsx</code> file with navy headers, banded rows, native Excel dates, filters, and frozen panes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2>Inside the generated workbook</h2>
+      <p class="sub">Real exported sheets from Strategy Inc (MSTR) showing reported data, checks, and ratio formulas.</p>
+      <div class="gallery">
+        <div class="shot">
+          <img src="assets/screenshot-2-fundamentals-1280x800.png" alt="Fundamentals sheet showing 5 annual and 8 quarterly SEC EDGAR periods" />
+          <div class="cap">
+            <strong>Fundamentals Sheet (SEC EDGAR)</strong>
+            <span>Latest 5 annual + 8 quarterly US-GAAP periods across 4 named Excel tables, plus derived ratios.</span>
+          </div>
+        </div>
+        <div class="shot">
+          <img src="assets/screenshot-3-prices-1280x800.png" alt="Historical Prices sheet with OHLCV and data quality status" />
+          <div class="cap">
+            <strong>Historical Prices Sheet (Yahoo Finance)</strong>
+            <span>Split- and dividend-adjusted OHLCV with native Excel dates and basic automatic data-quality checks.</span>
+          </div>
+        </div>
+        <div class="shot">
+          <img src="assets/screenshot-4-appendix-1280x800.png" alt="Appendix showing exact formula text for every calculated ratio" />
+          <div class="cap">
+            <strong>Transparent Formula Appendix</strong>
+            <span>Exact formula text for Operating Margin, Net Margin, period-end ROE/ROA, Liabilities-to-Equity, FCF, FCF Margin, and FCF Conversion.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="disclosure">
+        <h2>Privacy &amp; Data Disclosures</h2>
+        <ul>
+          <li><strong>Local-only processing:</strong> All fetching and Excel generation happen directly in your Chrome browser. No login, no brokerage access, no tracking cookies, and no developer server.</li>
+          <li><strong>Data sources:</strong> Fundamentals come from official U.S. SEC EDGAR Company Facts (<code>data.sec.gov</code>). Historical prices come from Yahoo Finance&rsquo;s chart endpoint (unofficial; not independently cross-verified).</li>
+          <li><strong>Not investment advice:</strong> Verified Fin is built for informational research only. Always verify figures against primary filings before making financial decisions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <div class="card">
+          <strong>Is Verified Fin free?</strong>
+          <p>Yes. Version 1 is free to install and runs locally in your browser with no account required.</p>
+        </div>
+        <div class="card">
+          <strong>What sheets are inside the downloaded Excel file?</strong>
+          <p>Two formatted sheets: <code>Prices</code> (daily OHLCV with basic checks) and <code>Fundamentals</code> (5 annual + 8 quarterly SEC EDGAR periods, derived ratios, and an appendix listing every formula).</p>
+        </div>
+        <div class="card">
+          <strong>Does Verified Fin send my data to any server?</strong>
+          <p>Financial data requests go from your browser to Yahoo Finance and SEC EDGAR. If you choose to send feedback, your topic, message and optional email are sent to Google Forms and stored in the owner's Google Forms and Sheets. Do not include sensitive personal information.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="about">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <p>AI-powered tools for individual investors.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="https://investor-website-1040417613689.us-central1.run.app/tools.html">Verified Data</a></li>
+          <li><a href="https://verified-fin-site-1040417613689.us-central1.run.app/">Verified Fin</a></li>
+          <li><a href="https://investor-website-1040417613689.us-central1.run.app/whale-tracker.html">Whale Tracker</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://investor-website-1040417613689.us-central1.run.app/tools.html">Tool catalogue</a></li>
+          <li><a href="https://investor-website-1040417613689.us-central1.run.app/#workflow">How it works</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://investor-website-1040417613689.us-central1.run.app/#about">About</a></li>
+          <li><a href="https://investor-website-1040417613689.us-central1.run.app/whale-tracker.html">Whale Tracker</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="https://investor-website-1040417613689.us-central1.run.app/support.html">Help and contact</a></li>
+          <li><a href="https://investor-website-1040417613689.us-central1.run.app/support.html#tool-pages">Tool pages</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://investor-website-1040417613689.us-central1.run.app/privacy.html">Privacy</a></li>
+          <li><a href="https://investor-website-1040417613689.us-central1.run.app/terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>Operated by Drift Matter Labs &middot; Informational only, not investment advice.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+  const navToggle = document.querySelector('.nav-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  if (!navToggle || !navMenu) return;
+  const setNav = (open) => { navMenu.classList.toggle('open', open); navToggle.setAttribute('aria-expanded', String(open)); };
+  navToggle.addEventListener('click', () => setNav(!navMenu.classList.contains('open')));
+  navMenu.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
+})();
+</script>
+</body>
+</html>

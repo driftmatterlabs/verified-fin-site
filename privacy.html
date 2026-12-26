@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Verified Fin by Drift Matters Lab</title>
+  <style>
+    :root { --bg: #0b1424; --card: #122038; --text: #f3efe6; --muted: #b8c4d9; --gold: #c8a96e; --border: rgba(255,255,255,0.12); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    main { max-width: 780px; margin: 48px auto; padding: 36px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin: 28px 0 8px; font-size: 18px; color: var(--gold); }
+    p, li { color: var(--muted); font-size: 15px; }
+    code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px; color: #fff; font-size: 13px; }
+    a { color: #f5c469; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tag">Drift Matters Lab · Privacy Policy</div>
+    <h1>Verified Fin Chrome Extension</h1>
+    <p><strong>Effective date:</strong> December 22, 2026 &nbsp;|&nbsp; <strong>Publisher:</strong> Drift Matters Lab</p>
+
+    <h2>1. Summary</h2>
+    <p>Verified Fin generates workbooks in your Chrome browser. Financial data requests go to Yahoo Finance and SEC EDGAR. Optional feedback, including any email address you provide, is sent to Google Forms and stored in the owner's Google Forms and Sheets. The extension does not require an account, use tracking cookies or analytics, or access brokerage accounts.</p>
+
+    <h2>2. Data Processing &amp; Storage</h2>
+    <ul>
+      <li><strong>No developer server:</strong> Financial data fetching and Excel (<code>.xlsx</code>) file generation happen directly on your device.</li>
+      <li><strong>No data collected or sold:</strong> Verified Fin does not transmit your browsing history, tickers you inspect, or exported workbooks to Drift Matters Lab.</li>
+      <li><strong>Optional feedback:</strong> If you submit feedback or a bug report, your selected topic, message and optional email address are sent to Google Forms and stored in the owner's Google Forms and linked Google Sheet for product support. Please avoid including sensitive personal information.</li>
+    </ul>
+
+    <h2>3. Chrome Permissions Used</h2>
+    <ul>
+      <li><code>downloads</code>: Saves the generated <code>.xlsx</code> Excel workbook directly to your computer.</li>
+      <li><code>activeTab</code>: Identifies the stock page when you invoke the extension.</li>
+      <li><code>https://www.sec.gov/*</code>: Accesses the SEC company directory when available.</li>
+      <li><code>https://docs.google.com/*</code>: Sends feedback you choose to submit through Google Forms.</li>
+      <li><code>https://query1.finance.yahoo.com/*</code>: Fetches historical OHLCV price data for the stock ticker you request.</li>
+      <li><code>https://data.sec.gov/*</code>: Fetches US-GAAP fundamental facts from SEC EDGAR for the US stock ticker you request.</li>
+    </ul>
+
+    <h2>4. Third-Party Data Sources &amp; Disclosures</h2>
+    <ul>
+      <li>Historical prices are retrieved from Yahoo Finance&rsquo;s chart endpoint (unofficial; split- and dividend-adjusted as reported by Yahoo; not independently cross-verified).</li>
+      <li>Fundamental metrics are retrieved from official U.S. SEC EDGAR Company Facts (<code>data.sec.gov</code>).</li>
+      <li>Data requests go directly from your browser to those providers and are governed by their respective terms and privacy policies.</li>
+      <li>Verified Fin is for informational research only and is not investment, legal, or tax advice.</li>
+    </ul>
+
+    <h2>5. Changes to This Policy</h2>
+    <p>If this extension&rsquo;s data practices change in a future release, this page and the effective date above will be updated before the change takes effect.</p>
+
+    <footer>
+      <span>Published by <strong>Drift Matters Lab</strong> &middot; Verified Fin</span>
+      <a href="index.html">&larr; Back to Verified Fin</a>
+    </footer>
+  </main>
+</body>
+</html>
