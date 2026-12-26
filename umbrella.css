@@ -18,3 +18,7 @@ footer{background:#24382D!important;color:rgba(255,255,255,.78)!important;paddin
 
 /* header CTA must stay white on forest */
 .nav a.nav-cta, .nav a.btn-primary { color: #ffffff !important; }
+
+/* secondary button stays an outline on the cream page */
+a.btn-ghost{background:transparent !important;color:#1c241d !important;border:1px solid rgba(28,36,29,.28) !important}
+a.btn-ghost:hover{border-color:#24382d !important;text-decoration:none}
